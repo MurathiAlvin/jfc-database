@@ -1,5 +1,5 @@
 -- ============================================================================
--- jfcdatabase - Campus / Course Enrollment & Grading Portal (MariaDB / InnoDB)
+-- jfcdatabase 
 -- ============================================================================
 
 CREATE DATABASE IF NOT EXISTS jfcdatabase
@@ -70,7 +70,7 @@ CREATE TABLE IF NOT EXISTS enrollments (
 ) ENGINE=InnoDB;
 
 -- ============================================================================
--- Sample Data (Insert in dependency order: parents before children)
+-- Sample Data 
 -- ============================================================================
 
 INSERT IGNORE INTO students (student_code, full_name, email, program_name) VALUES
@@ -120,14 +120,14 @@ FROM students s, courses c
 WHERE s.student_code = 'STU-003' AND c.course_code = 'ICT-201';
 
 -- ============================================================================
--- Verification & Teaching Queries
+-- Verification  Queries
 -- ============================================================================
 
 -- 1. Check tables and foreign keys
 SHOW TABLES;
 DESCRIBE enrollments;
 
--- 2. Full enrollment & grade sheet across all 4 tables
+-- 2.  enrollment & grade sheet across all 4 tables
 SELECT
     s.student_code,
     s.full_name     AS student_name,
